@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Satwa Coffee Pre-order</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background-image: linear-gradient(rgba(41, 28, 18, 0.85), rgba(41, 28, 18, 1)), url('https://storage.googleapis.com/bolt-gcs-projects/satwa-coffee-app/coffee-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              coffee: {
+                700: '#5D4037', // A medium-dark brown for borders/inputs
+                800: '#4E342E', // A dark brown for card backgrounds
+                900: '#3E2723'  // Deepest brown for accents
+              },
+              cream: {
+                100: '#F5EFE6' // A warm off-white for text
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            keyframes: {
+              'fade-in': {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'fade-in-down': {
+                '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'fade-in-bounce': {
+                '0%': {
+                  opacity: '0',
+                  transform: 'translateY(20px) scale(0.9)',
+                },
+                '60%': {
+                  opacity: '1',
+                  transform: 'translateY(-10px) scale(1.05)',
+                },
+                '80%': {
+                  transform: 'translateY(5px) scale(0.98)',
+                },
+                '100%': {
+                  opacity: '1',
+                  transform: 'translateY(0) scale(1)',
+                },
+              }
+            },
+            animation: {
+              'fade-in': 'fade-in 0.5s ease-out',
+              'fade-in-down': 'fade-in-down 1s ease-out forwards',
+              'fade-in-bounce': 'fade-in-bounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+            }
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-coffee-900">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
